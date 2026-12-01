@@ -1,80 +1,154 @@
 <section>
-            <!-- crétion d'un formulaire -->
-            <form action="" method="" id="inscription-form">
-                <h2>Inscription</h2>
+    <!-- crétion d'un formulaire -->
+    <form id="inscription-form" [formGroup]="inscriptionForm" (ngSubmit)="inscription()">
+        <h2>Inscription</h2>
 
-                <!-- fieldset: englobe les informations liées, organise un formulaire -->
-                <fieldset class="signUp-fildset">
-                    <!-- legend : titre dans fieldset -->
-                    <legend>Informations personnelles</legend>
+        <!-- fieldset: englobe les informations liées, organise un formulaire -->
+        <fieldset class="signUp-fildset">
+            <!-- legend : titre dans fieldset -->
+            <legend>Informations personnelles</legend>
 
-                    <!-- div: sert comme conteneur, revient a la ligne , type block -->
-                    <div>
-                        <label for="nom">Nom: </label>
-                        <input type="text" id="nom" placeholder="Votre nom" required>
+            <!-- div: sert comme conteneur, revient a la ligne , type block -->
+            <div>
+                <label for="nom">Nom: </label>
+                <input type="text" id="nom" formControlName="userName" placeholder="Votre nom" required>
+
+                <!-- message d'erreur -->
+                @if (inscriptionForm.get('userName')?.invalid && (inscriptionForm.get('userName')?.touched ||
+                inscriptionForm.get('userName')?.dirty)){
+                @if(inscriptionForm.get('userName')?.errors?.['required']){
+                <div>nom est obligatoire</div> }
+
+                @else if(inscriptionForm.get('userName')?.errors?.['minLength']){
+                <div>il faut entrer au minimum 3 caracteres</div>
+                }
+                }
+            </div>
+
+            <div>
+                <label for="prenom">Prénom: </label>
+                <input type="text" id="prenom" formControlName="userFirstName" placeholder="Votre prénom" required>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" formControlName="email" placeholder="exemple@gmail.com" required>
+                <!-- message d'erreur -->
+                @if (inscriptionForm.get('email')?.invalid && (inscriptionForm.get('email')?.touched ||
+                inscriptionForm.get('email')?.dirty)){
+                @if(inscriptionForm.get('email')?.errors?.['required']){
+                <div>ce champs est obligatoire</div> }
+            
+                @else if(inscriptionForm.get('email')?.errors?.['email']){
+                <div>il faut entrer un email de type exemple@gmail.com</div>}
+            
+                }
+            </div>
+            <div>
+                <label for="pwd">Mot de passe: </label>
+                <input type="password" id="pwd" formControlName="pwd" placeholder="Votre mot de passe" required>
+                <!-- Msg d'erreur -->
+                @if (inscriptionForm.get("pwd")?.invalid && (inscriptionForm.get("pwd")?.touched ||
+                inscriptionForm.get("pwd")?.dirty)) {
+                @if (inscriptionForm.get("pwd")?.errors?.['required']) {
+                <div class="text-danger">
+                    Ce champ est obligatoire
+                </div>
+                } @else if (inscriptionForm.get("pwd")?.errors?.['minlength'] || inscriptionForm.get("pwd")?.errors?.['maxlength'])
+                {
+                <div class="text-danger">
+                    Le mot de passe doit etre entre 6 et 10 caractères
+                </div>
+                }
+                }
+            
+            </div>
+            
+            <div>
+                <label for="confirmPwd">Confirmer le Mot de passe :</label>
+                <input type="password" id="confirmPwd" formControlName="confirmPwd" placeholder="Confirmer votre mot de passe"
+                    required>
+                <!-- Msg d'erreur -->
+                @if (inscriptionForm.get('confirmPwd')?.invalid && (inscriptionForm.get('confirmPwd')?.touched ||
+                inscriptionForm.get('confirmPwd')?.dirty)) {
+                @if (inscriptionForm.get('confirmPwd')?.errors?.['required']) {
+                <div class="text-danger">
+                    Ce champ est obligatoire
+                </div>
+                }
+                }
+                @if (inscriptionForm.hasError('passwordMismatch') &&
+                (inscriptionForm.get('confirmPwd')?.touched ||
+                inscriptionForm.get('confirmPwd')?.dirty)) {
+            
+                <div class="text-danger">
+                    Les mots de passe ne sont pas identiques
+                </div>
+                }
+            </div>
+            </fieldset>
+
+        <fieldset class="signUp-fildset">
+            <legend>Informations supplémentaires</legend>
+
+            <!-- radio -->
+            <fieldset>
+                <legend>Genre: </legend>
+                <input type="radio" id="femme" formControlName="genre" name="genre" value="femme">
+                <label for="femme">Femme</label>
+
+                <input type="radio" id="homme" formControlName="genre" name="genre" value="homme">
+                <label for="homme">Homme</label>
+
+                <input type="radio" id="autre" formControlName="genre" name="genre" value="autre">
+                <label for="autre">Autre</label>
+                <!-- Msg d'erreur -->
+                @if (inscriptionForm.get('gender')?.invalid && (inscriptionForm.get('gender')?.touched || inscriptionForm.get('gender')?.dirty)) {
+                <div class="text-danger">
+                    Ce champ est obligatoire
+                </div>
+                }
+            </fieldset>
+
+            <!-- checkbox -->
+            <fieldset>
+                <legend>Intérets: </legend>
+                <input type="checkbox" name="interets" id="vetements" formControlName="clothes" value="vetements">
+                <label for="vetements">Vêtements</label>
+
+                <input type="checkbox" name="interets" id="accessoires" formControlName="accessoires"
+                    value="accessoires">
+                <label for="accessoires">Accessoires</label>
+            </fieldset>
+
+            <!-- liste deroulante -->
+            <fieldset>
+                <div>
+                    <label for="pays">Pays: </label>
+                    <select name="pays" id="pays" formControlName="country">
+                        <option value="france">France</option>
+                        <option value="tunisie">Tunisie</option>
+                        <option value="espagne">Espagne</option>
+                        <option value="autriche">Autriche</option>
+                    </select>
+                    <!-- Msg d'erreur -->
+                    @if (inscriptionForm.get('country')?.invalid && (inscriptionForm.get('country')?.touched || inscriptionForm.get('country')?.dirty))
+                    {
+                    <div class="text-danger">
+                        Ce champ est obligatoire
                     </div>
-                    <div>
-                        <label for="prenom">Prénom: </label>
-                        <input type="text" id="prenom" placeholder="Votre prénom" required>
-                    </div>
-                    <div>
-                        <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="exemple@gmail.com" required>
-                    </div>
-                    <div>
-                        <label for="pwd">Mot de passe: </label>
-                        <input type="password" id="pwd" placeholder="Votre mot de passe" required>
-                    </div>
-                </fieldset>
-
-                <fieldset class="signUp-fildset">
-                    <legend>Informations supplémentaires</legend>
-
-                    <!-- radio -->
-                    <fieldset>
-                        <legend>Genre: </legend>
-                        <input type="radio" id="femme" name="genre" value="femme">
-                        <label for="femme">Femme</label>
-
-                        <input type="radio" id="homme" name="genre" value="homme">
-                        <label for="homme">Homme</label>
-
-                        <input type="radio" id="autre" name="genre" value="autre">
-                        <label for="autre">Autre</label>
-                    </fieldset>
-
-                    <!-- checkbox -->
-                    <fieldset>
-                        <legend>Intérets: </legend>
-                        <input type="checkbox" name="interets" id="vetements" value="vetements">
-                        <label for="vetements">Vêtements</label>
-
-                        <input type="checkbox" name="interets" id="accessoires" value="accessoires">
-                        <label for="accessoires">Accessoires</label>
-                    </fieldset>
-
-                    <!-- liste deroulante -->
-                    <fieldset>
-                        <div>
-                            <label for="pays">Pays: </label>
-                            <select name="pays" id="pays">
-                                <option value="france">France</option>
-                                <option value="tunisie">Tunisie</option>
-                                <option value="espagne">Espagne</option>
-                                <option value="autriche">Autriche</option>
-                            </select>
-                        </div>
-                        <div>
-                            <input type="checkbox" name="newsletter" id="newsletter" value="yes">
-                            <label for="newsletter">S'inscrire à la newsletter</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" name="cgv" id="cgv" value="yes">
-                            <label for="cgv">J'accepte les <a href="../assets/pdf/cgv1.pdf">conditions générales de
-                                    vente</a></label>
-                        </div>
-                    </fieldset>
-                </fieldset>
-                <button type="submit" class="btn-signUp">S'inscrire</button>
-            </form>
-        </section>
+                    }
+                </div>
+                <div>
+                    <input type="checkbox" name="newsletter" id="newsletter" formControlName="newsletter" value="yes">
+                    <label for="newsletter">S'inscrire à la newsletter</label>
+                </div>
+                <div>
+                    <input type="checkbox" name="cgv" id="cgv" formControlName="cgv" value="yes">
+                    <label for="cgv">J'accepte les <a href="../assets/pdf/cgv1.pdf">conditions générales de
+                            vente</a></label>
+                </div>
+            </fieldset>
+        </fieldset>
+        <button type="submit" class="btn-signUp" [disabled]="inscriptionForm.invalid" [class.btn-disabled]="inscriptionForm.invalid">S'inscrire</button>
+    </form>
+</section>

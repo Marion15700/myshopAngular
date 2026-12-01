@@ -1,30 +1,44 @@
 <section>
 
-            <!-- creation d'un formulaire de contact -->
-            <form action="" method="" id="formProduct">
-                <h2>Ajouter des produits</h2>
+    <!-- creation d'un formulaire de contact -->
+    <form id="formProduct" class="form" #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
+        <h2>Ajouter des produits</h2>
 
-                <fieldset>
+        <fieldset>
 
-                    <div>
-                        <label for="nom">Nom: </label>
-                        <input type="text" id="nom" required>
-                    </div>
-                    <div>
-                        <label for="description">Description: </label>
-                        <textarea rows="2" id="description" placeholder="Votre description ici"></textarea>
-                    </div>
-                    <div>
-                        <label for="prix">Prix</label>
-                        <input type="number" id="prix"  placeholder="prix" required>
-                    </div>
-                    <div>
-                        <label for="imgURL">imgURL:</label>
-                        <input type="text" id="imgURL" placeholder="l'image de votre produit ici" required>
-                    </div>
-                </fieldset>
+            <div>
+                <label for="nom">Nom: </label>
+                <input type="text" id="nom" [(ngModel)]="product.name" name="name" #productName="ngModel"
+                    placeholder="Le nom de votre produit" required minlength="4">
+                <!-- Msg d'Erreur -->
+                @if (productName.invalid && (productName.touched || productName.dirty)) {
+                @if (productName.errors?.['required']) {
+                <div class="text-danger">
+                    Ce champ est obligatoire
+                </div>
+                } @else if (productName.errors?.['minlength']) {
+                <div class="text-danger">
+                    Il faut entrer au moins 4 caractères
+                </div>
+                }
+                }
+            </div>
+            
+            <div>
+                <label for="description">Description: </label>
+                <textarea rows="2" id="description"  [(ngModel)]="product.description" name="description" placeholder="Votre description ici"></textarea>
+            </div>
+            <div>
+                <label for="prix">Prix</label>
+                <input type="number" id="prix" [(ngModel)]="product.price" name="price" placeholder="prix" required>
+            </div>
+            <div>
+                <label for="imgURL">imgURL:</label>
+                <input type="text" id="imgURL" [(ngModel)]="product.imgURL" name="imgURL" placeholder="l'image de votre produit ici" required>
+            </div>
+        </fieldset>
 
-                <button type="submit" class="btn-signUp">Envoyer</button>
+        <button type="submit" class="btn-signUp">Envoyer</button>
 
-            </form>
-        </section>
+    </form>
+</section>

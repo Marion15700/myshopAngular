@@ -21,18 +21,37 @@
                     <li class="nav-item">
                         <a routerLink="/product-page">Produits</a>
                     </li>
-                    <li class="nav-item">
+
+                    <!-- si user non connecté  inscription et connexion s'affiche-->
+                    @if (!getConnectedUser()) {
+                        <li class="nav-item">
                         <a routerLink="/inscription-form">Inscription</a>
                     </li>
                     <li class="nav-item">
                         <a routerLink="/connexion-form">Connexion</a>
                     </li>
+                    }
+                    
                     <li class="nav-item">
                         <a routerLink="/table-panier">Panier</a>
                     </li>
                     <li class="nav-item">
                         <a routerLink="/contact-form">Contact</a>
                     </li>
+
+                    <!-- pour recuperer le nom de l'user  si connecté -->
+                    @if (getConnectedUser()) {
+                        <li class="user-menu">
+                        <span>Bonjour {{getConnectedUser().userName}}</span> 
+                        <!-- getconnecteduser retour un objet de l'utilisateur dinc c'est comme user.name -->
+                        <div>
+                            <i class="fa-solid fa-cart-arrow-down" title="voir mon panier"></i>
+                        </div>
+                        <button (click)="logout()">Déconnexion</button>
+                    </li>
+
+                    }
+                    
                     <li class="nav-item dropdown">
                         <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Dashboard

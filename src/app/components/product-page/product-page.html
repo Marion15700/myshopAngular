@@ -1,7 +1,12 @@
-<main>
+<section>
+    <h2>Nos Produits</h2>
+    <div class="product-container"> <!--flex container-->
 
-<app-articles></app-articles>
+        @for(p of products; track $index){
+        <app-articles [obj]="p"></app-articles>
+        }
+    </div>
+</section>
+
 
 <app-carousel></app-carousel>
-
-</main>

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -8,5 +8,14 @@ import { RouterLink } from '@angular/router';
   styleUrl: './header.css',
 })
 export class Header {
+  private router = inject(Router);
 
+  getConnectedUser(){
+    const user = JSON.parse(localStorage.getItem('connectedUser') || 'null');
+    return user;
+  }
+  logout(){
+    localStorage.removeItem('connectedUser');
+    this.router.navigate(['/connexion-form']);
+  }
 }

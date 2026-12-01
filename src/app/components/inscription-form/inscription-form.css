@@ -1,0 +1,5 @@
+.btn-disabled{
+    background-color: rgb(250, 229, 229);
+    color: gray;
+    cursor: not-allowed;
+}

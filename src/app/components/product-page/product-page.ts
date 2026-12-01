@@ -10,4 +10,12 @@ import { Carousel } from '../carousel/carousel';
 })
 export class ProductPage {
 
+  products:any[]=[];
+
+  //s'execute une seule fois lors de l'ouverture composant
+  ngOnInit(){
+    this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
+    console.log(this.products);
+    
+  }
 }

@@ -1,0 +1,10 @@
+.user-menu{
+    display: flex;
+    gap: 10px;
+    color: chartreuse;
+}
+.user-menu button{
+    color: chartreuse;
+    border-radius: 5px;
+    background-color: black;
+}

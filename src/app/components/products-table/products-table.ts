@@ -31,6 +31,16 @@ productsTab:any[]=[
 
 ];
 
+ getPriceStyle(price:number){
+    if (price<= 10) {
+      return {color : 'blue'}
+    } else if (price <=25){
+      return {color: 'green'}
+    }else {
+      return {color:'red'}
+    }
+  }
+
  display(id:any){
   this.router.navigate(["/productInfo"]);
 
