@@ -22,7 +22,7 @@
 
                     @for(product of productsTab; track product.id; let i=$index){
                         <tr>
-                            <th scope="row">{{product._id}}</th>
+                            <th scope="row">{{product.id}}</th>
                             <td>{{product.name}}</td>
                             <td>{{product.description}}</td>
                             <!-- <td  [style.color]="product.price>20 ? 'red' : 'green'"
@@ -34,8 +34,8 @@
                                     </td> -->
                             <td>
                                 <button type="button" class="btn btn-primary" (click)="display(1)">voir details</button>
-                                <button type="button" class="btn btn-secondary" (click)="goToEdit(product._id)">Modifier</button>
-                                <button type="button" class="btn btn-danger" (click)="deleteproduct(product._id)">Supprimer</button>
+                                <button type="button" class="btn btn-secondary" (click)="goToEdit(product.id)">Modifier</button>
+                                <button type="button" class="btn btn-danger" (click)="deleteproduct(product.id)">Supprimer</button>
                             </td>
                         </tr>
 

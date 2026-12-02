@@ -1,0 +1,22 @@
+<!-- Section Avis clients -->
+<section>
+    <div class="container mt-5">
+
+        <h3>Avis de nos clients</h3>
+
+        <p>Découvrez les retours de nos clients sur ce produit.</p>
+
+        <div class="row">
+
+            <div class="avis-container"> <!--flex container-->
+
+                @for(r of reviewsTab; track $index){
+                <div class="col-md-4 mb-3" >
+                    <app-review-card [reviewInput]="r"></app-review-card>
+                </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</section>

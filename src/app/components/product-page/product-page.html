@@ -2,8 +2,8 @@
     <h2>Nos Produits</h2>
     <div class="product-container"> <!--flex container-->
 
-        @for(p of products; track $index){
-        <app-articles [obj]="p"></app-articles>
+        @for(p of products; track $index) {
+        <app-articles [obj]="p" (deleteProd)="onDeleteProduct($event)"></app-articles>
         }
     </div>
 </section>

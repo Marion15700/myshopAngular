@@ -1,41 +1,31 @@
-import { Component } from '@angular/core';
-import { AvisCard } from '../avis-card/avis-card';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Reviews } from '../reviews/reviews';
 
 @Component({
   selector: 'app-product-info',
-  imports: [AvisCard],
+  imports: [Reviews],
   templateUrl: './product-info.html',
   styleUrl: './product-info.css',
 })
 export class ProductInfo {
-  avis:any[]=[
-    {
-      "name": "Randy",
-      "stars": "★★★★★",
-      "remarques": "Très bonne qualité, je recommande. Le tissu est agréable.",
-      "date": "20/11/2026",
-    },
-    {
-      "name": "Marion",
-      "stars": "★★★★☆",
-      "remarques": "Belle chemise, livraison rapide. Je suis satisfaite.",
-      "date": "22/11/2026",
 
-    },
-    {
-      "name": "Rhiannone",
-      "stars": "★★★☆☆",
-      "remarques": "Produit conforme à la description.",
-      "date": "25/11/2026",
+  private activatedRoute = inject(ActivatedRoute);
+  productID:any;
+  products:any[]=[];
+  product:any={};
 
-    }
-  ];
+  ngOnInit(){
+    //recuperation de l'id à partir de l'url/route actuelle
+    this.productID = this.activatedRoute.snapshot.paramMap.get('id');
+    console.log("productId : ",this.productID);
 
-  //s'execute une seule fois lors de l'ouverture composant
-  //ngOnInit(){
-    //this.avis = JSON.parse(localStorage.getItem('avisList') || '[]');
-    //console.log(this.avis);
+    //recuperation de la liste des produits
+    this.products = JSON.parse(localStorage.getItem('productList') || '[]');
+    this.products = this.products.find((p:any)=> p.id === this.productID);
+    console.log(this.product);
+
     
- // }
-
+    
+  }
 }

@@ -20,7 +20,7 @@ export const routes: Routes = [
     {path: "table-panier", component: TablePanier},
     {path: "addproduct-form", component: AddproductForm},
     {path: "admin", component: Admin},
-    {path: "productInfo", component: ProductInfo},
+    {path: "productInfo/:id", component: ProductInfo},
     {path: "editProducts", component: AddproductForm},
     {path: "editUsers", component:InscriptionForm}
 ];

@@ -18,4 +18,18 @@ export class ProductPage {
     console.log(this.products);
     
   }
+
+  onDeleteProduct(id:any){
+    console.log("hello from product-page.ts", id);
+
+    //pour supprimer le produit
+    //filter(): méthode js permet de parcourir un tableau et de créer un nouveau tableau contenant uniquement les elements qui respact une condition
+    let productsList =  this.products.filter((product:any)=> product.id !== id);
+
+    //mettre a jour le LS
+    localStorage.setItem('productsList', JSON.stringify(productsList));
+
+    //mettre a jour la listeaffiche ds le composant
+    this.products = productsList;
+  }
 }

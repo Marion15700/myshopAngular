@@ -18,18 +18,13 @@ export class ProductsTable {
 isConnected:boolean=true;
 
 //declarer un tableau ds ts
-productsTab:any[]=[
-{
-  _id:1, name:"produit 1", description: "description du produit 1", price: 20
-},{
-  _id:2, name:"produit 2", description: "description du produit 2", price: 30
-},{
-  _id:3, name:"produit 3", description: "description du produit 3", price: 40
-},{
-  _id:4, name:"produit 4", description: "description du produit 4", price: 50
-}
+productsTab:any[]=[];
 
-];
+ngOnInit(){
+  this.productsTab = JSON.parse(localStorage.getItem('productsList') || '[]');
+  console.log(this.productsTab);
+  
+}
 
  getPriceStyle(price:number){
     if (price<= 10) {
@@ -42,7 +37,7 @@ productsTab:any[]=[
   }
 
  display(id:any){
-  this.router.navigate(["/productInfo"]);
+  this.router.navigate(["/productInfo", id]);
 
 }
 

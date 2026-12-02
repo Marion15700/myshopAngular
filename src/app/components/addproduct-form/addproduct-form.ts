@@ -15,9 +15,12 @@ export class AddproductForm {
     console.log(this.product);
 
     //ajouter le nouveau produit
+    this.product.id = Date.now();
     this.products= JSON.parse(localStorage.getItem("productsList") || "[]");
     this.products.push(this.product);
     localStorage.setItem("productsList", JSON.stringify(this.products));
+    alert("produit ajouté!");
+    productForm.resetForm();
   
   }
 }
