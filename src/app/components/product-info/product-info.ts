@@ -21,8 +21,10 @@ export class ProductInfo {
     console.log("productId : ",this.productID);
 
     //recuperation de la liste des produits
-    this.products = JSON.parse(localStorage.getItem('productList') || '[]');
-    this.products = this.products.find((p:any)=> p.id === this.productID);
+    this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
+    console.log(this.products);
+    
+    this.product = this.products.find((p:any)=> p.id == this.productID);
     console.log(this.product);
 
     

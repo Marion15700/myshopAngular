@@ -2,11 +2,11 @@
                 <!-- produit 2 -->
                 <article class="product-card">
                     <i class="fa-solid fa-trash" (click)="delete(obj.id)"></i>
-                    <h3 class="titreh3">{{obj.name}}</h3>
+                    <h3 class="titreh3">{{obj.name | titlecase}}</h3>
                     <img [src]="obj.imgURL" [alt]="obj.name" style="width: 200px;">
                     <p>{{obj.description}}</p>
-                    <p>Prix: {{obj.price}}£</p>
-                    <button type="button">Acheter</button>
+                    <p>Prix: {{obj.price | currency: 'EUR'}}</p>
+                    <button type="button" (click)="display(obj.id)">voir details</button>
                 </article>
     
                 

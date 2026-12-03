@@ -42,7 +42,7 @@ ngOnInit(){
 }
 
 goToEdit(id:any){
-  this.router.navigate(["/editProducts"]);
+  this.router.navigate(["/editProducts", id]);
 }
 deleteproduct(id:any){
   console.log("produit supprimé!");

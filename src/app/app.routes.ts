@@ -21,6 +21,6 @@ export const routes: Routes = [
     {path: "addproduct-form", component: AddproductForm},
     {path: "admin", component: Admin},
     {path: "productInfo/:id", component: ProductInfo},
-    {path: "editProducts", component: AddproductForm},
+    {path: "editProducts/:id", component: AddproductForm},
     {path: "editUsers", component:InscriptionForm}
 ];

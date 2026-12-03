@@ -152,3 +152,6 @@
         <button type="submit" class="btn-signUp" [disabled]="inscriptionForm.invalid" [class.btn-disabled]="inscriptionForm.invalid">S'inscrire</button>
     </form>
 </section>
+
+// pipe utile pour debuger un formulaire
+{{inscriptionForm.value | json}}

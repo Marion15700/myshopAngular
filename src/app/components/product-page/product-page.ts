@@ -1,16 +1,19 @@
 import { Component } from '@angular/core';
 import { Articles } from '../articles/articles';
 import { Carousel } from '../carousel/carousel';
+import { DatePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { TransformPipe } from '../../pipes/transform-pipe';
 
 @Component({
   selector: 'app-product-page',
-  imports: [Articles, Carousel],
+  imports: [Articles, Carousel, TitleCasePipe, UpperCasePipe, DatePipe, TransformPipe],
   templateUrl: './product-page.html',
   styleUrl: './product-page.css',
 })
 export class ProductPage {
 
   products:any[]=[];
+  actualDate :Date = new Date();
 
   //s'execute une seule fois lors de l'ouverture composant
   ngOnInit(){

@@ -1,8 +1,8 @@
 <section>
 
     <!-- creation d'un formulaire de contact -->
-    <form id="formProduct" class="form" #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
-        <h2>Ajouter des produits</h2>
+    <form id="formProduct" class="form" #productForm="ngForm" (ngSubmit)="addOrEditProduct(productForm)">
+        <h2>{{productID ? 'Modifier produit' : 'Ajouter des produits'}}</h2>
 
         <fieldset>
 
@@ -38,7 +38,7 @@
             </div>
         </fieldset>
 
-        <button type="submit" class="btn-signUp">Envoyer</button>
+        <button type="submit" class="btn-signUp">{{productID ? 'Modifier' : 'Ajouter'}}</button>
 
     </form>
 </section>

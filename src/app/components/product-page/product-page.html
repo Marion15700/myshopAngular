@@ -1,5 +1,7 @@
 <section>
-    <h2>Nos Produits</h2>
+    <h2>{{'nos produits' | titlecase}}</h2>
+    <h3>{{actualDate | date: 'shortDate'}}</h3>
+
     <div class="product-container"> <!--flex container-->
 
         @for(p of products; track $index) {

@@ -1,12 +1,15 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CurrencyPipe, TitleCasePipe } from '@angular/common';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-articles',
-  imports: [],
+  imports: [TitleCasePipe, CurrencyPipe],
   templateUrl: './articles.html',
   styleUrl: './articles.css',
 })
 export class Articles {
+  private router = inject(Router);
   //recuperer les parametres
   @Input() obj:any;
 
@@ -16,6 +19,10 @@ export class Articles {
   delete(id:any){
     this.deleteProd.emit(id);
 
+  }
+
+  display(id:any){
+    this.router.navigate(["/productInfo", id])
   }
 
 }
