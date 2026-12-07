@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { Articles } from '../articles/articles';
 import { Carousel } from '../carousel/carousel';
 import { DatePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
-import { TransformPipe } from '../../pipes/transform-pipe';
+
 
 @Component({
   selector: 'app-product-page',
-  imports: [Articles, Carousel, TitleCasePipe, UpperCasePipe, DatePipe, TransformPipe],
+  imports: [Articles, Carousel, TitleCasePipe, UpperCasePipe, DatePipe],
   templateUrl: './product-page.html',
   styleUrl: './product-page.css',
 })
@@ -32,7 +32,12 @@ export class ProductPage {
     //mettre a jour le LS
     localStorage.setItem('productsList', JSON.stringify(productsList));
 
-    //mettre a jour la listeaffiche ds le composant
+   //mettre a jour la listeaffiche ds le composant
     this.products = productsList;
+  
+
+    
   }
+  
+   
 }

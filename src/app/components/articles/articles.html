@@ -1,6 +1,7 @@
 
                 <!-- produit 2 -->
                 <article class="product-card">
+                    <h2>{{'nos produits' | reverse}}</h2>
                     <i class="fa-solid fa-trash" (click)="delete(obj.id)"></i>
                     <h3 class="titreh3">{{obj.name | titlecase}}</h3>
                     <img [src]="obj.imgURL" [alt]="obj.name" style="width: 200px;">

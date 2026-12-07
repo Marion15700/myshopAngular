@@ -1,10 +1,11 @@
 import { CurrencyPipe, TitleCasePipe } from '@angular/common';
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
+import { ReversePipe } from '../../pipes/reverse-pipe';
 
 @Component({
   selector: 'app-articles',
-  imports: [TitleCasePipe, CurrencyPipe],
+  imports: [TitleCasePipe, CurrencyPipe, ReversePipe],
   templateUrl: './articles.html',
   styleUrl: './articles.css',
 })
