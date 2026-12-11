@@ -23,7 +23,7 @@
                     </li>
 
                     <!-- si user non connecté  inscription et connexion s'affiche-->
-                    @if (!getConnectedUser()) {
+                    @if (!authService.connectedUser()) {
                         <li class="nav-item">
                         <a routerLink="/inscription-form">Inscription</a>
                     </li>
@@ -40,9 +40,9 @@
                     </li>
 
                     <!-- pour recuperer le nom de l'user  si connecté -->
-                    @if (getConnectedUser()) {
+                    @if (authService.connectedUser()) {
                         <li class="user-menu">
-                        <span>Bonjour {{getConnectedUser().userName}}</span> 
+                        <span>Bonjour {{authService.connectedUser().userName}}</span> 
                         <!-- getconnecteduser retour un objet de l'utilisateur dinc c'est comme user.name -->
                         <div>
                             <i class="fa-solid fa-cart-arrow-down" title="voir mon panier"></i>
@@ -52,7 +52,8 @@
 
                     }
                     
-                    <li class="nav-item dropdown">
+                    @if (authService.connectedUser()?.role === "admin") {
+                        <li class="nav-item dropdown">
                         <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Dashboard
                         </a>
@@ -61,6 +62,8 @@
                             <li><a class="dropdown-item" routerLink="/admin">Admin</a></li>
                         </ul>
                     </li>
+                    }
+                    
                 </ul>
             </div>
         </div>

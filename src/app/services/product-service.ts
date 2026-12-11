@@ -7,7 +7,7 @@ import { Product } from '../interfaces/product';
 })
 export class ProductService {
   //destination vers notre BE
-  productURL:string = "http:localhost:3000/products";
+  productURL:string = "http://localhost:3000/products";
 
   //livreur
   private httpClient = inject(HttpClient);

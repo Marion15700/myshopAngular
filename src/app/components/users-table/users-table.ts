@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { UserService } from '../../services/user-service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-users-table',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './users-table.html',
   styleUrl: './users-table.css',
 })
@@ -12,6 +14,7 @@ export class UsersTable {
 
   //constructor(private router: Router){}
   private router = inject(Router); //pour nouvelles version d'angular
+  private userService = inject(UserService);
 
  
 
@@ -19,31 +22,60 @@ export class UsersTable {
 isConnected:boolean=true;
 
 //declarer un tableau ds ts
-usersTab:any[]=[
-{
-  _id:1, name:"Marion", email: "marion@gmail.com", role: "client"
-},{
-  _id:2, name:"Randy", email: "randy@gmail.com", role: "client"
-},{
-  _id:3, name:"Hugo", email: "hugo@gmail.com", role: "client"
-},{
-  _id:4, name:"Mélina", email: "melina@gmail.com", role: "client"
-}
+usersTab:any[]=[];
+editID: string | null=null;
 
-];
-
-//  display(id:any){
-//   this.router.navigate(["/productInfo"]);
-
-// }
-
-goToEdit(id:any){
-  this.router.navigate(["/editUsers"]);
-}
-deleteproduct(id:any){
-  console.log("produit supprimé!");
+ngOnInit(){
+  this.loadUsers();
   
 }
+
+loadUsers(){
+  this.userService.getAllUsers().subscribe({
+    next: (res:any) =>{
+      console.log(res);
+      
+      this.usersTab = res;
+    },
+    error: (err) => {
+      console.log(err);
+      alert("erreur de recuperation de la liste des users");
+      
+    }
+  })
+}
+
+save(usrObj:any){
+  this.userService.updateUser(usrObj).subscribe({
+    next: (res:any) => {
+      alert("user modifi"!);
+      this.editID = null;
+    },
+    error: (err) =>{
+      console.log(err);
+      alert("erreur modification user");
+    }
+  })
+}
+
+goToEdit(id:any){
+  this.router.navigate(["/editUsers", id])
+}
+
+deleteuser(id: any) {
+    this.userService.deleteUser(id).subscribe({
+      next: (res: any) => {
+        //pour mettre a jours le tableau après suppression: loadProducts()
+        this.loadUsers();
+        alert("produit supprimé avec succès!")
+      },
+      error: (err) => {
+        console.log(err);
+        alert("erreur lors de la suppression du produit!")
+    }
+  })
+}
+
 
  
 }

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { ProductService } from '../../services/product-service';
 
 @Component({
   selector: 'app-products-table',
@@ -11,6 +12,7 @@ export class ProductsTable {
 
   //constructor(private router: Router){}
   private router = inject(Router); //pour nouvelles version d'angular
+  private productService = inject(ProductService);
 
  
 
@@ -21,9 +23,24 @@ isConnected:boolean=true;
 productsTab:any[]=[];
 
 ngOnInit(){
-  this.productsTab = JSON.parse(localStorage.getItem('productsList') || '[]');
-  console.log(this.productsTab);
+  //this.productsTab = JSON.parse(localStorage.getItem('productsList') || '[]');
+  this.loadProducts();
   
+}
+
+loadProducts(){
+  this.productService.getAllProducts().subscribe({
+    next: (res:any) =>{
+      console.log(res);
+      
+      this.productsTab = res;
+    },
+    error: (err) => {
+      console.log(err);
+      alert("erreur de recuperation de la liste des produits");
+      
+    }
+  })
 }
 
  getPriceStyle(price:number){
@@ -44,10 +61,19 @@ ngOnInit(){
 goToEdit(id:any){
   this.router.navigate(["/editProducts", id]);
 }
-deleteproduct(id:any){
-  console.log("produit supprimé!");
-  
+
+  deleteproduct(id: string) {
+    this.productService.deleteProduct(id).subscribe({
+      next: (res: any) => {
+        //pour mettre a jours le tableau après suppression: loadProducts()
+        this.loadProducts();
+        alert("produit supprimé avec succès!")
+      },
+      error: (err) => {
+        console.log(err);
+        alert("erreur lors de la suppression du produit!")
+    }
+  })
 }
 
- 
 }

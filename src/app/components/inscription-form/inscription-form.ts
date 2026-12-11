@@ -2,6 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import {AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UserService } from '../../services/user-service';
 
 @Component({
   selector: 'app-inscription-form',
@@ -13,6 +14,7 @@ export class InscriptionForm {
 
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
+  private userService = inject(UserService);
   inscriptionForm!:FormGroup;
   users:any[]=[];
 
@@ -23,7 +25,7 @@ export class InscriptionForm {
       email: ['', [Validators.required, Validators.email]],
       pwd : ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10)]],
       confirmPwd : ['', Validators.required],
-      genre: ['', [Validators.required]],
+      gender: ['', [Validators.required]],
       country: ['', [Validators.required]],
       clothes: [false],
       accessoires: [false],
@@ -63,17 +65,31 @@ export class InscriptionForm {
       userFirstName: formValue.userFirstName,
       email: formValue.email,
       pwd: formValue.pwd,
-      genre: formValue.genre,
+      gender: formValue.gender,
       interets,
       country: formValue.country
     }
     console.log(userFinal);
     
-    this.users = JSON.parse(localStorage.getItem('usersList') || '[]');
-    this.users.push(userFinal);
-    localStorage.setItem("usersList", JSON.stringify(this.users));
-    this.inscriptionForm.reset();
-    this.router.navigate(["/connexion-form"]);
+    //appel au service
+    this.userService.addUser(userFinal).subscribe({
+      next: (res:any) => {
+        alert("inscription reussie!");
+        this.router.navigate(["/connexion-form"]);
+      },
+      error : (err) => {
+        console.log(err);
+        alert("erreur inscription!")
+        
+      }
+    })
+
+    //methode avec LS
+    //this.users = JSON.parse(localStorage.getItem('usersList') || '[]');
+    //this.users.push(userFinal);
+    //localStorage.setItem("usersList", JSON.stringify(this.users));
+    //this.inscriptionForm.reset();
+    //this.router.navigate(["/connexion-form"]);
 
   };
 

@@ -9,6 +9,7 @@ import { TablePanier } from './components/table-panier/table-panier';
 import { AddproductForm } from './components/addproduct-form/addproduct-form';
 import { Admin } from './components/admin/admin';
 import { ProductInfo } from './components/product-info/product-info';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
     {path: "", component: Home},
@@ -18,9 +19,9 @@ export const routes: Routes = [
     {path: "connexion-form", component: ConnexionForm},
     {path: "contact-form", component: ContactForm},
     {path: "table-panier", component: TablePanier},
-    {path: "addproduct-form", component: AddproductForm},
-    {path: "admin", component: Admin},
+    {path: "addproduct-form", component: AddproductForm, canActivate:[authGuard]},
+    {path: "admin", component: Admin, canActivate:[authGuard]},
     {path: "productInfo/:id", component: ProductInfo},
-    {path: "editProducts/:id", component: AddproductForm},
-    {path: "editUsers", component:InscriptionForm}
+    {path: "editProducts/:id", component: AddproductForm, canActivate:[authGuard]},
+    {path: "editUsers/:id", component:InscriptionForm}
 ];

@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Reviews } from '../reviews/reviews';
+import { ProductService } from '../../services/product-service';
 
 @Component({
   selector: 'app-product-info',
@@ -11,6 +12,8 @@ import { Reviews } from '../reviews/reviews';
 export class ProductInfo {
 
   private activatedRoute = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
   productID:any;
   products:any[]=[];
   product:any={};
@@ -20,12 +23,23 @@ export class ProductInfo {
     this.productID = this.activatedRoute.snapshot.paramMap.get('id');
     console.log("productId : ",this.productID);
 
+    this.productService.getProductById(this.productID).subscribe({
+       next: (res:any) => {
+          this.product = res;
+        },
+        error: (err) =>{
+          console.log(err);
+          alert("erreur recuperation produit!");
+          
+        }
+    })
+
     //recuperation de la liste des produits
-    this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
-    console.log(this.products);
+    // this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
+    // console.log(this.products);
     
-    this.product = this.products.find((p:any)=> p.id == this.productID);
-    console.log(this.product);
+    // this.product = this.products.find((p:any)=> p.id == this.productID);
+    // console.log(this.product);
 
     
     

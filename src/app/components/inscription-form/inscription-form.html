@@ -93,13 +93,13 @@
             <!-- radio -->
             <fieldset>
                 <legend>Genre: </legend>
-                <input type="radio" id="femme" formControlName="genre" name="genre" value="femme">
+                <input type="radio" id="femme" formControlName="gender" name="gender" value="femme">
                 <label for="femme">Femme</label>
 
-                <input type="radio" id="homme" formControlName="genre" name="genre" value="homme">
+                <input type="radio" id="homme" formControlName="gender" name="gender" value="homme">
                 <label for="homme">Homme</label>
 
-                <input type="radio" id="autre" formControlName="genre" name="genre" value="autre">
+                <input type="radio" id="autre" formControlName="gender" name="gender" value="autre">
                 <label for="autre">Autre</label>
                 <!-- Msg d'erreur -->
                 @if (inscriptionForm.get('gender')?.invalid && (inscriptionForm.get('gender')?.touched || inscriptionForm.get('gender')?.dirty)) {
