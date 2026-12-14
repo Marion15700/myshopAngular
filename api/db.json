@@ -1,0 +1,74 @@
+{
+  "users": [
+    {
+      "userName": "degouy",
+      "userFirstName": "marion",
+      "email": "charlie@gmail.com",
+      "pwd": "123456",
+      "gender": "femme",
+      "interets": [
+        "vetements"
+      ],
+      "country": "france",
+      "id": "Qv4H9WE6hBo",
+      "role": "client"
+    },
+    {
+      "userName": "degouy",
+      "userFirstName": "marion",
+      "email": "marion@gmail.com",
+      "pwd": "123456",
+      "gender": "femme",
+      "interets": [
+        "vetements"
+      ],
+      "country": "france",
+      "id": "kGRHF7C1X6Q",
+      "role": "admin"
+    },
+    {
+      "userName": "pechard",
+      "userFirstName": "hugo",
+      "email": "hugo@gmail.com",
+      "pwd": "280212",
+      "gender": "homme",
+      "interets": [
+        "accessoires"
+      ],
+      "country": "france",
+      "id": "jJskLoC",
+      "role": "client"
+    }
+  ],
+  "products": [
+    {
+      "name": "blouson homme",
+      "description": "hiver",
+      "price": 58,
+      "imgURL": "../assets/images/images4.jpg",
+      "id": "3r23IdIVgA4"
+    },
+    {
+      "name": "combinaison bébé",
+      "description": "marron",
+      "price": 31,
+      "imgURL": "../assets/images/images1.jpg",
+      "id": "kYcyeKEj3h8"
+    },
+    {
+      "name": "robe",
+      "description": "soirée",
+      "price": 20,
+      "imgURL": "../assets/images/images6.jpg",
+      "id": "ME1LxpyzhmY"
+    },
+    {
+      "name": "robe",
+      "description": "bleu",
+      "price": 77,
+      "imgURL": "../assets/images/images1.jpg",
+      "id": "p7JqnLU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
